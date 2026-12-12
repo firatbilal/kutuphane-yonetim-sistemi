@@ -1,0 +1,7 @@
+# Bu dosya bir ÖRNEKTİR. Kullanmak için:
+# 1) Bu dosyayı kopyalayın ve kopyanın adını "db.properties" yapın (pom.xml ile aynı klasörde dursun).
+# 2) db.password satırına kendi MySQL root şifrenizi yazın.
+# db.properties dosyası .gitignore'da olduğu için GitHub'a gitmez; şifreniz sizde kalır.
+db.url=jdbc:mysql://localhost:3306/kutuphane?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Europe/Istanbul&characterEncoding=UTF-8
+db.user=root
+db.password=SIFRENIZI_BURAYA_YAZIN

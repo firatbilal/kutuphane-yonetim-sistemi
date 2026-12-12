@@ -1,0 +1,18 @@
+# Maven'in derleme çıktıları (her bilgisayarda yeniden oluşur)
+target/
+out/
+
+# IntelliJ'in kişisel ayar dosyaları
+.idea/
+*.iml
+
+# Günlük (log) dosyaları
+logs/
+*.log
+
+# Veritabanı şifresi içerir: ASLA GitHub'a gitmemeli
+db.properties
+
+# İşletim sistemi çöpleri
+.DS_Store
+Thumbs.db
