@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.kutuphane.ui.catalog.BookSearchController"
+      spacing="14" styleClass="page">
+    <Label text="Kitap Ara" styleClass="page-title" />
+    <HBox spacing="8" styleClass="card" alignment="CENTER_LEFT">
+        <ComboBox fx:id="criteriaCombo" prefWidth="150" promptText="Ölçüt" />
+        <TextField fx:id="textField" HBox.hgrow="ALWAYS" promptText="Arama metni" onAction="#handleSearch" />
+        <Button text="Ara" styleClass="primary-button" onAction="#handleSearch" />
+        <Button text="Kitap detayı" onAction="#showBookDetails" />
+        <Button text="Uygun kopyalar" onAction="#showCopyDetails" />
+    </HBox>
+    <TableView fx:id="resultsTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="titleColumn" text="Başlık" prefWidth="230" />
+            <TableColumn fx:id="authorColumn" text="Yazar" prefWidth="170" />
+            <TableColumn fx:id="isbnColumn" text="ISBN" prefWidth="145" />
+            <TableColumn fx:id="categoryColumn" text="Kategori" prefWidth="130" />
+            <TableColumn fx:id="totalCopiesColumn" text="Toplam" prefWidth="80" />
+            <TableColumn fx:id="onLoanCopiesColumn" text="Ödünçte" prefWidth="85" />
+            <TableColumn fx:id="availableCopiesColumn" text="Uygun" prefWidth="75" />
+            <TableColumn fx:id="shelfColumn" text="Raflar" prefWidth="180" />
+        </columns>
+        <placeholder><Label text="Arama ölçütü seçip kitap arayın." styleClass="muted" /></placeholder>
+    </TableView>
+</VBox>

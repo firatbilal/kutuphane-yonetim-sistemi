@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.kutuphane.ui.catalog.InventoryController"
+      spacing="12" styleClass="page">
+    <Label text="Envanter / Kopyalar" styleClass="page-title" />
+    <HBox spacing="8" styleClass="card" alignment="CENTER_LEFT">
+        <TextField fx:id="bookFilterField" promptText="Kitap başlığı (boş: tümü)" onAction="#loadBooks" />
+        <Button text="Kitapları getir" onAction="#loadBooks" />
+        <ComboBox fx:id="bookCombo" prefWidth="360" promptText="Kitap seçin" />
+        <Button text="Tüm kopyaları getir" onAction="#loadCopies" />
+    </HBox>
+    <HBox spacing="8" styleClass="card" alignment="CENTER_LEFT">
+        <TextField fx:id="quantityField" promptText="Adet" prefWidth="90" />
+        <TextField fx:id="shelfField" promptText="Raf konumu" HBox.hgrow="ALWAYS" />
+        <Button text="Toplu kopya ekle" styleClass="primary-button" onAction="#addCopies" />
+        <TextField fx:id="barcodeField" promptText="Barkodla kopya bul" />
+        <Button text="Bul" onAction="#findByBarcode" />
+    </HBox>
+    <TableView fx:id="copiesTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="barcodeColumn" text="Barkod" prefWidth="180" />
+            <TableColumn fx:id="statusColumn" text="Durum" prefWidth="140" />
+            <TableColumn fx:id="shelfColumn" text="Raf" prefWidth="220" />
+        </columns>
+        <placeholder><Label text="Seçili kitaptaki tüm kopyaları yükleyin veya barkodla arayın." styleClass="muted" /></placeholder>
+    </TableView>
+    <VBox spacing="8" styleClass="card">
+      <HBox spacing="8" alignment="CENTER_LEFT">
+        <TextField fx:id="shelfEditField" promptText="Seçili kopyanın yeni rafı" HBox.hgrow="ALWAYS" />
+        <Button text="Rafı güncelle" onAction="#updateShelf" />
+      </HBox>
+      <FlowPane hgap="8" vgap="8">
+        <Button fx:id="lendButton" text="Ödünç ver" onAction="#lend" />
+        <Button fx:id="giveBackButton" text="İade al" onAction="#giveBack" />
+        <Button fx:id="reserveButton" text="Rezerve et" onAction="#reserve" />
+        <Button fx:id="releaseButton" text="Rezervasyonu kaldır" onAction="#releaseReservation" />
+        <Button fx:id="damagedButton" text="Hasarlı işaretle" onAction="#markDamaged" />
+        <Button fx:id="lostButton" text="Kayıp işaretle" onAction="#markLost" />
+        <Button fx:id="restoreButton" text="Kullanıma döndür" onAction="#restore" />
+      </FlowPane>
+    </VBox>
+</VBox>

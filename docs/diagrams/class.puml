@@ -1,0 +1,139 @@
+@startuml
+title Kütüphane Yönetim Sistemi - Class Diagram
+skinparam linetype ortho
+hide empty members
+
+package "model.user" {
+  abstract class User {
+    - id : int
+    - userNo : String
+    - username : String
+    - email : String
+    - passwordHash : String
+    - firstName : String
+    - lastName : String
+    - phone : String
+    - active : boolean
+    - createdAt : LocalDateTime
+    + getRole() : Role {abstract}
+    + getMenuItems() : List<MenuItemDef> {abstract}
+    + getFullName() : String
+  }
+  class Member {
+    + getRole() : Role
+    + getMenuItems() : List<MenuItemDef>
+  }
+  class Staff {
+    + getRole() : Role
+    + getMenuItems() : List<MenuItemDef>
+  }
+  User <|-- Member
+  User <|-- Staff
+}
+
+package "dao" {
+  abstract class "BaseDao<T>" as BaseDao {
+    # getTableName() : String {abstract}
+    # mapRow(rs : ResultSet) : T {abstract}
+    # getIdColumn() : String
+    # getConnection() : Connection
+    + findById(id : int) : Optional<T>
+    + findAll() : List<T>
+    + deleteById(id : int) : boolean
+    # queryList(sql : String, params : Object...) : List<T>
+    # queryOne(sql : String, params : Object...) : Optional<T>
+    # queryInt(sql : String, params : Object...) : int
+    # executeUpdate(sql : String, params : Object...) : int
+    # executeInsert(sql : String, params : Object...) : int
+  }
+  class "user.UserDao" as UserDao
+  class "user.SettingsDao" as SettingsDao
+  class "catalog.BookDao" as BookDao
+  class "catalog.BookCopyDao" as BookCopyDao
+  BaseDao <|-- UserDao
+  BaseDao <|-- SettingsDao
+  BaseDao <|-- BookDao
+  BaseDao <|-- BookCopyDao
+}
+
+package "model.catalog" {
+  class BookCopy {
+    - id : int
+    - bookId : int
+    - barcode : String
+    - shelfLocation : String
+    - state : CopyState
+    + getState() : CopyState
+    + lend() : void
+    + giveBack() : void
+    + reserve() : void
+    + releaseReservation() : void
+    + markLost() : void
+    + markDamaged() : void
+    + restore() : void
+  }
+}
+
+package "model.catalog.state" {
+  abstract class "CopyState" as CatalogCopyState {
+    + getStatus() : CopyStatus {abstract}
+    + lend() : CopyState
+    + giveBack() : CopyState
+    + reserve() : CopyState
+    + releaseReservation() : CopyState
+    + markLost() : CopyState
+    + markDamaged() : CopyState
+    + restore() : CopyState
+  }
+  class AvailableState
+  class OnLoanState
+  class ReservedState
+  class LostState
+  class DamagedState
+  enum CopyStatus {
+    AVAILABLE
+    ON_LOAN
+    RESERVED
+    LOST
+    DAMAGED
+  }
+  class IllegalStateTransitionException
+  CatalogCopyState <|-- AvailableState
+  CatalogCopyState <|-- OnLoanState
+  CatalogCopyState <|-- ReservedState
+  CatalogCopyState <|-- LostState
+  CatalogCopyState <|-- DamagedState
+  CatalogCopyState ..> CopyStatus : reports
+  CatalogCopyState ..> IllegalStateTransitionException : rejects invalid transition
+}
+
+BookCopy *-- "1" CatalogCopyState : state
+
+package "service.catalog.search" {
+  interface SearchStrategy {
+    + getDisplayName() : String
+    + getWhereClause() : String
+    + prepareParameter(text : String) : String
+  }
+  class TitleSearch
+  class AuthorSearch
+  class IsbnSearch
+  class CategorySearch
+  class BookSearchContext {
+    - strategy : SearchStrategy
+    + BookSearchContext(strategy : SearchStrategy)
+    + getStrategy() : SearchStrategy
+    + setStrategy(strategy : SearchStrategy) : void
+    + getWhereClause() : String
+    + search(text : String) : String
+  }
+  SearchStrategy <|.. TitleSearch
+  SearchStrategy <|.. AuthorSearch
+  SearchStrategy <|.. IsbnSearch
+  SearchStrategy <|.. CategorySearch
+  BookSearchContext o--> SearchStrategy : selected strategy
+}
+
+note "Raporun beklediği abstract CirculationOperation sınıfı ve olası alt sınıfları kaynak kodda bulunamadı.\nİçeriği veya ilişkileri uydurulmadı; diyagramda mevcut sınıf gibi gösterilmedi." as MissingCirculationOperation
+
+@enduml

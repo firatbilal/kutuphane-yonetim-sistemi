@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.kutuphane.ui.catalog.BookManagementController"
+      spacing="14" styleClass="page">
+    <Label text="Kitap Yönetimi" styleClass="page-title" />
+    <HBox spacing="8" styleClass="card" alignment="CENTER_LEFT">
+        <Label text="Kayıtlı kitaplar" styleClass="section-title" HBox.hgrow="ALWAYS" />
+        <Button text="Yeni kitap" styleClass="primary-button" onAction="#addBook" />
+        <Button text="Düzenle" onAction="#editSelected" />
+        <Button text="Yenile" onAction="#refreshBooks" />
+        <Button text="Detay" onAction="#showDetails" />
+        <Button text="Seçileni sil" styleClass="danger-button" onAction="#deleteSelected" />
+    </HBox>
+    <TableView fx:id="booksTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="titleColumn" text="Başlık" prefWidth="250" />
+            <TableColumn fx:id="authorColumn" text="Yazar" prefWidth="190" />
+            <TableColumn fx:id="isbnColumn" text="ISBN" prefWidth="160" />
+            <TableColumn fx:id="categoryColumn" text="Kategori" prefWidth="150" />
+            <TableColumn fx:id="totalColumn" text="Toplam kopya" prefWidth="110" />
+            <TableColumn fx:id="availableColumn" text="Uygun" prefWidth="90" />
+        </columns>
+        <placeholder><Label text="Kitap kaydı bulunamadı." styleClass="muted" /></placeholder>
+    </TableView>
+</VBox>
