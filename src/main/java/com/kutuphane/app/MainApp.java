@@ -1,31 +1,39 @@
 package com.kutuphane.app;
 
+import com.kutuphane.config.DatabaseConnection;
+import com.kutuphane.service.circulation.CirculationModule;
+import com.kutuphane.util.AlertUtil;
 import javafx.application.Application;
-import javafx.geometry.Pos;
-import javafx.scene.Scene;
-import javafx.scene.control.Label;
-import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
 /**
- * GEÇİCİ SÜRÜM (Adım 1): Yalnızca Java ve JavaFX'in çalıştığını görmek için.
- * 4. adımda bu dosya, giriş ekranını açan gerçek sürümüyle değiştirilecek.
+ * JavaFX uygulamasının ana sınıfı. start() metodu, pencere açılırken bir kez çalışır.
+ * IntelliJ'de çalıştırmak için bu dosyayı değil, Launcher.java'yı çalıştırın.
  */
 public class MainApp extends Application {
 
     @Override
-    public void start(Stage stage) {
-        Label title = new Label("Kurulum başarılı!");
-        title.setStyle("-fx-font-size: 22px; -fx-font-weight: bold;");
-        Label info = new Label("Java " + System.getProperty("java.version")
-                + " ve JavaFX " + System.getProperty("javafx.runtime.version") + " çalışıyor.");
+    public void start(Stage primaryStage) {
+        // Ekranlardaki beklenmeyen hatalar uygulamayı sessizce bozmasın; kullanıcıya mesaj olarak gösterilsin.
+        Thread.currentThread().setUncaughtExceptionHandler((thread, error) -> AlertUtil.showException(error));
 
-        VBox root = new VBox(10, title, info);
-        root.setAlignment(Pos.CENTER);
+        // Akif'in Observer gözlemcileri uygulama açılırken bir kez abone edilir.
+        CirculationModule.registerObservers();
 
-        stage.setTitle("Kütüphane Yönetim Sistemi");
-        stage.setScene(new Scene(root, 440, 200));
-        stage.show();
+        primaryStage.setTitle("Kütüphane Yönetim Sistemi");
+        primaryStage.setMinWidth(420);
+        primaryStage.setMinHeight(420);
+
+        SceneNavigator navigator = SceneNavigator.getInstance();
+        navigator.init(primaryStage);
+        navigator.showLogin();
+        primaryStage.show();
+    }
+
+    /** Pencere kapanırken çalışır: veritabanı bağlantısını kapatır. */
+    @Override
+    public void stop() {
+        DatabaseConnection.shutdown();
     }
 
     public static void main(String[] args) {
