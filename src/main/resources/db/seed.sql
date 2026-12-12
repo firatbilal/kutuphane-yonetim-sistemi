@@ -35,9 +35,52 @@ INSERT INTO users (user_no, username, email, password_hash, first_name, last_nam
      '909432891ecf4613f9f114aa14fe04e5df547a8f0acadcc51fcd8fb52509f071', 'Zeynep', 'Kaya',   '05343334455', 'MEMBER');
 
 -- ---------------------------------------------------------------------
--- FIRAT: kitap ve kopya örnek verilerini bu satırın altına ekleyecek
+-- FIRAT: kitap ve kopya örnek verileri
 -- ---------------------------------------------------------------------
+INSERT INTO books (isbn, title, author, publisher, publish_year, category, description) VALUES
+    ('9786051111111', 'Kıyıdaki Ev', 'Aylin Yalçın', 'Mavi Kitap', 2018, 'Roman', 'Bir sahil kasabasında geçen aile romanı.'),
+    ('9786052222222', 'Gökyüzünün Haritası', 'Cem Arda', 'Bilim Ufku', 2021, 'Bilim', 'Astronomi ve evren üzerine giriş kitabı.'),
+    ('9786053333333', 'Anadolu’da İzler', 'Nehir Aksoy', 'Tarih Yolu', 2016, 'Tarih', 'Anadolu uygarlıklarına kısa bir bakış.'),
+    ('9786054444444', 'Düşünmenin Yolları', 'Mert Ekin', 'Agora', 2020, 'Felsefe', 'Temel felsefe sorularına giriş.'),
+    ('9786055555555', 'Bir Hayatın Notları', 'Selin Demir', 'Portre', 2015, 'Biyografi', 'Bir bilim insanının yaşam öyküsü.'),
+    ('9786056666666', 'Minik Kaşifler', 'Ece Güneş', 'Çınar Çocuk', 2022, 'Çocuk', 'Çocuklar için doğa ve keşif öyküleri.'),
+    ('9786057777777', 'Zihni Anlamak', 'Barış Er', 'İç Dünya', 2019, 'Psikoloji', 'Günlük yaşamdan psikoloji konuları.'),
+    ('9786058888888', 'Kodun Temelleri', 'Deniz Kaya', 'Tekno Yayın', 2023, 'Teknoloji', 'Programlama kavramlarına başlangıç.'),
+    ('9786059999999', 'Sessiz Mısralar', 'Duru Işık', 'Şiir Evi', 2017, 'Şiir', 'Çağdaş şiirlerden seçmeler.'),
+    ('9786050000000', 'Renk ve Biçim', 'Ozan Toprak', 'Atölye', 2024, 'Sanat', 'Görsel sanatlara ve tasarıma giriş.')
+ON DUPLICATE KEY UPDATE
+    title = VALUES(title),
+    author = VALUES(author),
+    publisher = VALUES(publisher),
+    publish_year = VALUES(publish_year),
+    category = VALUES(category),
+    description = VALUES(description);
 
+INSERT IGNORE INTO book_copies (book_id, barcode, shelf_location, status)
+SELECT books.id, sample.barcode, sample.shelf_location, sample.status
+FROM (
+    SELECT '9786051111111' AS isbn, 'FIRAT-9786051111111-01' AS barcode, 'A-1 / Roman' AS shelf_location, 'AVAILABLE' AS status
+    UNION ALL SELECT '9786051111111', 'FIRAT-9786051111111-02', 'A-1 / Roman', 'AVAILABLE'
+    UNION ALL SELECT '9786052222222', 'FIRAT-9786052222222-01', 'B-2 / Bilim', 'AVAILABLE'
+    UNION ALL SELECT '9786052222222', 'FIRAT-9786052222222-02', 'B-2 / Bilim', 'LOST'
+    UNION ALL SELECT '9786053333333', 'FIRAT-9786053333333-01', 'C-1 / Tarih', 'AVAILABLE'
+    UNION ALL SELECT '9786053333333', 'FIRAT-9786053333333-02', 'C-1 / Tarih', 'DAMAGED'
+    UNION ALL SELECT '9786054444444', 'FIRAT-9786054444444-01', 'D-3 / Felsefe', 'AVAILABLE'
+    UNION ALL SELECT '9786054444444', 'FIRAT-9786054444444-02', 'D-3 / Felsefe', 'AVAILABLE'
+    UNION ALL SELECT '9786055555555', 'FIRAT-9786055555555-01', 'E-2 / Biyografi', 'LOST'
+    UNION ALL SELECT '9786055555555', 'FIRAT-9786055555555-02', 'E-2 / Biyografi', 'AVAILABLE'
+    UNION ALL SELECT '9786056666666', 'FIRAT-9786056666666-01', 'F-1 / Çocuk', 'DAMAGED'
+    UNION ALL SELECT '9786056666666', 'FIRAT-9786056666666-02', 'F-1 / Çocuk', 'AVAILABLE'
+    UNION ALL SELECT '9786057777777', 'FIRAT-9786057777777-01', 'G-4 / Psikoloji', 'AVAILABLE'
+    UNION ALL SELECT '9786057777777', 'FIRAT-9786057777777-02', 'G-4 / Psikoloji', 'AVAILABLE'
+    UNION ALL SELECT '9786058888888', 'FIRAT-9786058888888-01', 'H-2 / Teknoloji', 'LOST'
+    UNION ALL SELECT '9786058888888', 'FIRAT-9786058888888-02', 'H-2 / Teknoloji', 'DAMAGED'
+    UNION ALL SELECT '9786059999999', 'FIRAT-9786059999999-01', 'I-1 / Şiir', 'AVAILABLE'
+    UNION ALL SELECT '9786059999999', 'FIRAT-9786059999999-02', 'I-1 / Şiir', 'AVAILABLE'
+    UNION ALL SELECT '9786050000000', 'FIRAT-9786050000000-01', 'J-3 / Sanat', 'AVAILABLE'
+    UNION ALL SELECT '9786050000000', 'FIRAT-9786050000000-02', 'J-3 / Sanat', 'AVAILABLE'
+) AS sample
+JOIN books ON books.isbn = sample.isbn;
 
 -- ---------------------------------------------------------------------
 -- AKİF: ödünç, rezervasyon ve bildirim örnek verilerini bu satırın altına ekleyecek
