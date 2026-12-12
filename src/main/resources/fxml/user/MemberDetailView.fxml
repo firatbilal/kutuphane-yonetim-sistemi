@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.VBox?>
+
+<!--
+    ÜYE DETAYI (yalnızca personel)
+    Alttaki "Ödünç Bilgileri" sekmesi Akif'in MemberLoansPanel.fxml dosyasıdır;
+    fx:include ile bu ekranın içine gömülür.
+-->
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.kutuphane.ui.user.MemberDetailController" styleClass="page">
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Button text="← Üye Listesi" onAction="#handleBack"/>
+        <Label fx:id="titleLabel" styleClass="page-title"/>
+        <Pane HBox.hgrow="ALWAYS"/>
+        <Button text="Düzenle" onAction="#handleEdit"/>
+    </HBox>
+
+    <VBox styleClass="card">
+        <GridPane hgap="24" vgap="8">
+            <columnConstraints>
+                <ColumnConstraints minWidth="100"/>
+                <ColumnConstraints minWidth="220"/>
+                <ColumnConstraints minWidth="100"/>
+                <ColumnConstraints/>
+            </columnConstraints>
+            <Label text="Üye No" styleClass="info-key" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <Label fx:id="userNoLabel" styleClass="info-value" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+            <Label text="Kullanıcı adı" styleClass="info-key" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+            <Label fx:id="usernameLabel" styleClass="info-value" GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+
+            <Label text="E-posta" styleClass="info-key" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+            <Label fx:id="emailLabel" styleClass="info-value" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+            <Label text="Telefon" styleClass="info-key" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+            <Label fx:id="phoneLabel" styleClass="info-value" GridPane.rowIndex="1" GridPane.columnIndex="3"/>
+
+            <Label text="Durum" styleClass="info-key" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+            <Label fx:id="statusLabel" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+            <Label text="Kayıt tarihi" styleClass="info-key" GridPane.rowIndex="2" GridPane.columnIndex="2"/>
+            <Label fx:id="createdAtLabel" styleClass="info-value" GridPane.rowIndex="2" GridPane.columnIndex="3"/>
+        </GridPane>
+    </VBox>
+
+    <TabPane tabClosingPolicy="UNAVAILABLE" VBox.vgrow="ALWAYS">
+        <Tab text="Ödünç Bilgileri">
+            <!-- fx:id="loansPanel" -> controller'da "loansPanelController" alanına bağlanır -->
+            <fx:include fx:id="loansPanel" source="/fxml/circulation/MemberLoansPanel.fxml"/>
+        </Tab>
+    </TabPane>
+</VBox>

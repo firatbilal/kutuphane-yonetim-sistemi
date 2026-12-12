@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- ÜYE FORMU: aynı ekran hem "Yeni Üye" hem "Üyeyi Düzenle" için kullanılır (ayrı pencerede açılır). -->
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.kutuphane.ui.user.MemberFormController" styleClass="dialog" prefWidth="440">
+
+    <Label fx:id="titleLabel" text="Yeni Üye" styleClass="page-title"/>
+
+    <GridPane hgap="12" vgap="10">
+        <columnConstraints>
+            <ColumnConstraints minWidth="120"/>
+            <ColumnConstraints hgrow="ALWAYS"/>
+        </columnConstraints>
+        <Label text="Ad *" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <TextField fx:id="firstNameField" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+        <Label text="Soyad *" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <TextField fx:id="lastNameField" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+        <Label text="Kullanıcı adı *" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+        <TextField fx:id="usernameField" promptText="ör. ayse.yilmaz" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+        <Label text="E-posta *" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+        <TextField fx:id="emailField" promptText="ör. ayse@ornek.com" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+        <Label text="Telefon" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+        <TextField fx:id="phoneField" promptText="ör. 05321234567" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+        <Label fx:id="passwordLabel" text="Şifre *" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+        <PasswordField fx:id="passwordField" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+    </GridPane>
+
+    <Label fx:id="passwordHintLabel" styleClass="muted" wrapText="true"/>
+    <Label fx:id="errorLabel" styleClass="error-label" wrapText="true"/>
+
+    <HBox spacing="8" alignment="CENTER_RIGHT">
+        <Button text="Vazgeç" onAction="#handleCancel" cancelButton="true"/>
+        <Button text="Kaydet" onAction="#handleSave" defaultButton="true" styleClass="primary-button"/>
+    </HBox>
+</VBox>

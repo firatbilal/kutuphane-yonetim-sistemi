@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- PROFİLİM: üye kendi bilgilerini görür; yalnızca e-posta, telefon ve şifresini değiştirebilir. -->
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.kutuphane.ui.user.ProfileController" styleClass="page">
+
+    <Label text="Profilim" styleClass="page-title"/>
+
+    <HBox spacing="16">
+        <!-- Sol kart: hesap ve iletişim bilgileri -->
+        <VBox styleClass="card" HBox.hgrow="ALWAYS" prefWidth="420">
+            <Label text="Hesap bilgileri" styleClass="section-title"/>
+            <GridPane hgap="16" vgap="8">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="110"/>
+                    <ColumnConstraints/>
+                </columnConstraints>
+                <Label text="Numara" styleClass="info-key" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <Label fx:id="userNoLabel" styleClass="info-value" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                <Label text="Ad Soyad" styleClass="info-key" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <Label fx:id="fullNameLabel" styleClass="info-value" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                <Label text="Kullanıcı adı" styleClass="info-key" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <Label fx:id="usernameLabel" styleClass="info-value" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                <Label text="Rol" styleClass="info-key" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                <Label fx:id="roleLabel" styleClass="info-value" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                <Label text="Kayıt tarihi" styleClass="info-key" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                <Label fx:id="createdAtLabel" styleClass="info-value" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+            </GridPane>
+
+            <Separator/>
+
+            <Label text="İletişim bilgileri" styleClass="section-title"/>
+            <GridPane hgap="16" vgap="8">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="110"/>
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                </columnConstraints>
+                <Label text="E-posta" styleClass="info-key" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <TextField fx:id="emailField" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                <Label text="Telefon" styleClass="info-key" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <TextField fx:id="phoneField" promptText="ör. 05321234567" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+            </GridPane>
+            <Button text="İletişim Bilgilerini Kaydet" onAction="#handleSaveContact" styleClass="primary-button"/>
+        </VBox>
+
+        <!-- Sağ kart: şifre değiştirme -->
+        <VBox styleClass="card" HBox.hgrow="ALWAYS" prefWidth="340">
+            <Label text="Şifre değiştir" styleClass="section-title"/>
+            <Label text="Mevcut şifre" styleClass="info-key"/>
+            <PasswordField fx:id="currentPasswordField"/>
+            <Label text="Yeni şifre (en az 6 karakter)" styleClass="info-key"/>
+            <PasswordField fx:id="newPasswordField"/>
+            <Label text="Yeni şifre (tekrar)" styleClass="info-key"/>
+            <PasswordField fx:id="repeatPasswordField"/>
+            <Button text="Şifreyi Değiştir" onAction="#handleChangePassword" styleClass="primary-button"/>
+        </VBox>
+    </HBox>
+</VBox>

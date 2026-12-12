@@ -1,0 +1,72 @@
+@startuml use-case
+' =====================================================================
+' Kütüphane Yönetim Sistemi - Use-Case Diyagramı (düzenlenebilir kaynak)
+' Hazır görüntüsü: docs/diagrams/use-case.png
+'
+' Bu metinden resim üretmek için:
+'   - https://www.plantuml.com/plantuml adresine metnin tamamını yapıştırın, ya da
+'   - IntelliJ'e "PlantUML Integration" eklentisini kurup bu dosyayı açın.
+' Renkler modülleri gösterir: mavi = Doğaç, yeşil = Fırat, turuncu = Akif.
+' =====================================================================
+left to right direction
+
+actor "Üye" as Uye
+actor "Personel" as Personel
+
+rectangle "Kütüphane Yönetim Sistemi" {
+  ' ---- Ortak ----
+  usecase "Giriş Yap / Çıkış Yap" as UC_Giris #DBEAFE
+  usecase "Kitap Ara" as UC_KitapAra #DCFCE7
+
+  ' ---- Üye ----
+  usecase "Profilini Görüntüle" as UC_Profil #DBEAFE
+  usecase "İletişim Bilgilerini Güncelle" as UC_Iletisim #DBEAFE
+  usecase "Şifre Değiştir" as UC_Sifre #DBEAFE
+  usecase "Ödünç, Gecikme ve Ceza\nKayıtlarını Görüntüle" as UC_Kayitlar #FEF3C7
+  usecase "Rezervasyon Oluştur / İptal Et" as UC_Rezervasyon #FEF3C7
+  usecase "Bildirimleri Görüntüle" as UC_Bildirim #FEF3C7
+
+  ' ---- Personel ----
+  usecase "Üye Kaydı Oluştur" as UC_UyeEkle #DBEAFE
+  usecase "Üyeleri Listele, Ara\nve Detayını Görüntüle" as UC_UyeListe #DBEAFE
+  usecase "Üye Bilgilerini Güncelle" as UC_UyeGuncelle #DBEAFE
+  usecase "Üyeyi Pasifleştir / Sil" as UC_UyeSil #DBEAFE
+  usecase "Kitap Kaydı Ekle / Güncelle / Sil" as UC_Kitap #DCFCE7
+  usecase "Kopya Ekle / Kopya Durumu Güncelle" as UC_Kopya #DCFCE7
+  usecase "Envanteri Görüntüle" as UC_Envanter #DCFCE7
+  usecase "Ödünç Ver" as UC_OduncVer #FEF3C7
+  usecase "İade Al" as UC_IadeAl #FEF3C7
+  usecase "Rezervasyonları Yönet" as UC_RezYonet #FEF3C7
+  usecase "Sistem Ayarlarını Yönet" as UC_Ayarlar #DBEAFE
+
+  ' ---- include hedefleri ----
+  usecase "Üye Uygunluğunu Kontrol Et" as UC_Uygunluk #FEF3C7
+  usecase "Gecikme Cezasını Hesapla" as UC_Ceza #FEF3C7
+}
+
+Uye --> UC_Giris
+Uye --> UC_KitapAra
+Uye --> UC_Profil
+Uye --> UC_Iletisim
+Uye --> UC_Sifre
+Uye --> UC_Kayitlar
+Uye --> UC_Rezervasyon
+Uye --> UC_Bildirim
+
+Personel --> UC_Giris
+Personel --> UC_KitapAra
+Personel --> UC_UyeEkle
+Personel --> UC_UyeListe
+Personel --> UC_UyeGuncelle
+Personel --> UC_UyeSil
+Personel --> UC_Kitap
+Personel --> UC_Kopya
+Personel --> UC_Envanter
+Personel --> UC_OduncVer
+Personel --> UC_IadeAl
+Personel --> UC_RezYonet
+Personel --> UC_Ayarlar
+
+UC_OduncVer ..> UC_Uygunluk : <<include>>
+UC_IadeAl ..> UC_Ceza : <<include>>
+@enduml
