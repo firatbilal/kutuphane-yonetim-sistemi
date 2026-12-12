@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- SİSTEM AYARLARI (yalnızca personel): ödünç kurallarını belirleyen değerler -->
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.kutuphane.ui.user.SettingsController" styleClass="page">
+
+    <Label text="Sistem Ayarları" styleClass="page-title"/>
+    <Label text="Bu değerler ödünç verme, iade ve rezervasyon işlemlerinde kullanılır." styleClass="muted"/>
+
+    <VBox styleClass="card" maxWidth="600">
+        <GridPane hgap="12" vgap="12">
+            <columnConstraints>
+                <ColumnConstraints minWidth="280"/>
+                <ColumnConstraints prefWidth="120"/>
+                <ColumnConstraints/>
+            </columnConstraints>
+
+            <Label text="En fazla ödünç kitap sayısı (1-20)" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <TextField fx:id="maxLoansField" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+            <Label text="kitap" styleClass="muted" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+
+            <Label text="Ödünç süresi (1-90)" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+            <TextField fx:id="loanDaysField" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+            <Label text="gün" styleClass="muted" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+
+            <Label text="Günlük gecikme cezası (0-1000)" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+            <TextField fx:id="dailyFineField" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+            <Label text="TL" styleClass="muted" GridPane.rowIndex="2" GridPane.columnIndex="2"/>
+
+            <Label text="Rezervasyon bekletme süresi (1-30)" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+            <TextField fx:id="holdDaysField" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+            <Label text="gün" styleClass="muted" GridPane.rowIndex="3" GridPane.columnIndex="2"/>
+        </GridPane>
+
+        <HBox spacing="8">
+            <Button text="Kaydet" onAction="#handleSave" styleClass="primary-button"/>
+            <Button text="Değişiklikleri Geri Al" onAction="#handleReset"/>
+        </HBox>
+    </VBox>
+</VBox>
