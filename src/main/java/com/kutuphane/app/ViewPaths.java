@@ -20,6 +20,7 @@ public final class ViewPaths {
     public static final String BOOK_SEARCH = "/fxml/catalog/BookSearchView.fxml";
     public static final String BOOK_MANAGEMENT = "/fxml/catalog/BookManagementView.fxml";
     public static final String INVENTORY = "/fxml/catalog/InventoryView.fxml";
+    public static final String BOOK_FORM = "/fxml/catalog/BookFormView.fxml";
 
     // ---------------- Akif: ödünç ve rezervasyon ----------------
     public static final String LEND = "/fxml/circulation/LendView.fxml";
