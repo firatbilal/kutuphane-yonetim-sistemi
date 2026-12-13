@@ -79,9 +79,7 @@ public class ReservationService {
             @Override protected void save() {
                 if (first == null) return;
                 dao.assign(first.getId(), copyId);
-                events.add(new LibraryEvent(LibraryEventType.RESERVATION_READY, first.getMemberId(),
-                        bookId, copyId, "Rezerve ettiğiniz kitap hazır (kitap no " + bookId + "). "
-                        + SystemSettings.getInstance().getReservationHoldDays() + " gün içinde alınız."));
+                events.add(LibraryEvent.ready(first, copyId));
             }
         }.execute();
     }

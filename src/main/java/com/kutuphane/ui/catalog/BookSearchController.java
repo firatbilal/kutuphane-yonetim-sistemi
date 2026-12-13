@@ -1,6 +1,11 @@
 package com.kutuphane.ui.catalog;
 
 import com.kutuphane.config.SessionManager;
+import com.kutuphane.exception.BusinessException;
+import com.kutuphane.exception.DataAccessException;
+import com.kutuphane.service.circulation.ReservationService;
+import com.kutuphane.ui.circulation.NotificationsViewController;
+import javafx.scene.control.Button;
 import com.kutuphane.model.catalog.BookCopy;
 import com.kutuphane.model.catalog.BookSearchResult;
 import com.kutuphane.service.catalog.BookService;
@@ -24,6 +29,7 @@ import javafx.util.StringConverter;
 import java.util.List;
 
 public class BookSearchController {
+    @FXML private Button reserveButton;
 
     @FXML private ComboBox<SearchStrategy> criteriaCombo;
     @FXML private TextField textField;
@@ -43,6 +49,9 @@ public class BookSearchController {
     @FXML
     private void initialize() {
         SessionManager.getInstance().requireLogin();
+        reserveButton.setVisible(!SessionManager.getInstance().isStaff());
+        reserveButton.managedProperty().bind(reserveButton.visibleProperty());
+        reserveButton.disableProperty().bind(resultsTable.getSelectionModel().selectedItemProperty().isNull());
         criteriaCombo.setItems(FXCollections.observableArrayList(
                 new TitleSearch(), new AuthorSearch(), new IsbnSearch(), new CategorySearch()));
         criteriaCombo.setConverter(new StringConverter<>() {
@@ -67,6 +76,22 @@ public class BookSearchController {
         availableCopiesColumn.setCellValueFactory(cell -> new ReadOnlyObjectWrapper<>(cell.getValue().getAvailableCopies()));
         shelfColumn.setCellValueFactory(cell -> new ReadOnlyStringWrapper(
                 cell.getValue().getShelfLocations() == null ? "—" : cell.getValue().getShelfLocations()));
+    }
+
+    @FXML
+    private void reserve() {
+        var result = resultsTable.getSelectionModel().getSelectedItem();
+        if (result == null || SessionManager.getInstance().isStaff()) return;
+        try {
+            int memberId = SessionManager.getInstance().requireLogin().getId();
+            new ReservationService().createReservation(memberId, result.getBook().getId());
+            resultsTable.fireEvent(new javafx.event.Event(NotificationsViewController.UNREAD_CHANGED));
+            AlertUtil.info("Rezervasyon sıraya alındı. Sıranızı Rezervasyonlarım ekranından izleyebilirsiniz.");
+        } catch (BusinessException e) {
+            AlertUtil.error(e.getMessage());
+        } catch (DataAccessException e) {
+            AlertUtil.error(AlertUtil.friendlyMessage(e));
+        }
     }
 
     @FXML

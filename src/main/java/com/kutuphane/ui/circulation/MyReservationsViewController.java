@@ -67,6 +67,7 @@ public class MyReservationsViewController {
             int id = selected();
             if (AlertUtil.confirm("Seçilen rezervasyon iptal edilsin mi?")) {
                 service.cancel(id);
+                rows.fireEvent(new javafx.event.Event(NotificationsViewController.UNREAD_CHANGED));
                 result.setText("Rezervasyon iptal edildi.");
                 refresh();
             }
@@ -90,6 +91,7 @@ public class MyReservationsViewController {
             service.createReservation(SessionManager.getInstance().requireLogin().getId(),
                     found.get(index).getBook().getId());
             result.setText("Rezervasyon sıraya alındı.");
+            rows.fireEvent(new javafx.event.Event(NotificationsViewController.UNREAD_CHANGED));
             refresh();
         });
     }

@@ -11,6 +11,9 @@ import javafx.scene.control.*;
 import java.time.LocalDate;
 
 public class NotificationsViewController {
+    // JavaFX olayı sadece açık ekranın üst menüsüne ulaşır. Eski oturumlar abone kalmaz.
+    public static final javafx.event.EventType<javafx.event.Event> UNREAD_CHANGED =
+            new javafx.event.EventType<>("KUTUPHANE_UNREAD_CHANGED");
     @FXML private ListView<Notification> rows;
     @FXML private Label unread;
     private final NotificationService service = new NotificationService();
@@ -33,6 +36,7 @@ public class NotificationsViewController {
         run(() -> {
             rows.getItems().setAll(service.list());
             unread.setText(service.unreadCount() + " okunmamış bildirim");
+            rows.fireEvent(new javafx.event.Event(UNREAD_CHANGED));
         });
     }
 

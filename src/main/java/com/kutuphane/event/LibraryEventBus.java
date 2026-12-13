@@ -7,6 +7,11 @@ import java.util.concurrent.CopyOnWriteArraySet;
 /** Observer deseninin Subject rolü. Tüm işlemler aynı aboneliklere ulaşır. */
 public final class LibraryEventBus {
     private static final LibraryEventBus INSTANCE = new LibraryEventBus();
+    private java.util.function.Consumer<LibraryObserver> failureHandler = observer -> {};
+
+    public void setFailureHandler(java.util.function.Consumer<LibraryObserver> handler) {
+        failureHandler = Objects.requireNonNull(handler);
+    }
     private final EnumMap<LibraryEventType, CopyOnWriteArraySet<LibraryObserver>> observers =
             new EnumMap<>(LibraryEventType.class);
 
@@ -34,6 +39,12 @@ public final class LibraryEventBus {
             } catch (RuntimeException ex) {
                 System.getLogger(getClass().getName()).log(System.Logger.Level.ERROR,
                         event.type() + " işlenemedi. Gözlemci " + observer.getClass().getName(), ex);
+                try {
+                    failureHandler.accept(observer);
+                } catch (RuntimeException failure) {
+                    System.getLogger(getClass().getName()).log(System.Logger.Level.WARNING,
+                            "Gözlemci hatası ekrana iletilemedi.", failure);
+                }
             }
         }
     }

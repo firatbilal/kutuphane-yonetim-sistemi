@@ -18,7 +18,7 @@ public class LoanOperation extends CirculationOperation {
     private final Loan loan = new Loan();
     private final String barcode;
     private BookCopy copy;
-    private Reservation ready;
+    private Reservation reservation;
 
     public LoanOperation(int memberId, String barcode) {
         loan.setMemberId(memberId);
@@ -39,12 +39,20 @@ public class LoanOperation extends CirculationOperation {
         if (loans.countActive(id) >= SystemSettings.getInstance().getMaxLoans())
             throw new BusinessException("Ödünç limiti dolu.");
         copy = loans.lockCopy(barcode);
-        ready = reservations.ready(copy.getId());
+        reservation = reservations.ready(copy.getId());
         if ("RESERVED".equals(copy.getStatus())) {
-            if (ready == null || ready.getMemberId() != id)
+            if (reservation == null || reservation.getMemberId() != id)
                 throw new BusinessException("Kopya bu üyeye ayrılmamış.");
-        } else if (!"AVAILABLE".equals(copy.getStatus()) || ready != null) {
+        } else if (!"AVAILABLE".equals(copy.getStatus()) || reservation != null) {
             throw new BusinessException("Kopya ödünç verilemez.");
+        } else {
+            // Başka kopya ayrılmışsa onu rafta RESERVED durumunda bırakma.
+            reservation = reservations.activeForMember(id, copy.getBookId());
+            if (reservation != null && reservation.getStatus() == ReservationStatus.READY)
+                throw new BusinessException("Üyeye ayrılmış kopyanın barkodunu kullanın.");
+            var first = reservations.first(copy.getBookId());
+            if (first != null && first.getMemberId() != id)
+                throw new BusinessException("Önce sıradaki üyeye bir kopya ayırın.");
         }
     }
 
@@ -57,7 +65,7 @@ public class LoanOperation extends CirculationOperation {
 
     @Override protected void save() {
         loan.setId(loans.insert(loan));
-        if (ready != null) reservations.finish(ready, ReservationStatus.FULFILLED);
+        if (reservation != null) reservations.fulfill(reservation, copy.getId());
         events.add(new LibraryEvent(LibraryEventType.BOOK_LENT, loan.getMemberId(), copy.getBookId(),
                 copy.getId(), barcode + " ödünç verildi. Son iade tarihi " + loan.getDueDate()));
     }
