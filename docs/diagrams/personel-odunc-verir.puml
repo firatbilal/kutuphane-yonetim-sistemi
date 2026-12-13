@@ -42,6 +42,10 @@ alt Limit dolu [sayı >= getMaxLoans()]
 else Limit uygun ve kopya verilebilir
  O -> D : lockCopy(barcode)
  O -> R : ready(copyId)
+ opt Kopya rafta
+ O -> R : activeForMember(memberId, bookId)
+ O -> R : first(bookId)
+ end
  note over O,R : AVAILABLE veya bu üyeye ayrılmış RESERVED
  group perform()
  O -> O : due_date = bugün + getLoanDays()
@@ -53,8 +57,8 @@ else Limit uygun ve kopya verilebilir
  end
  group save()
  O -> D : insert(loan)
- opt Üyenin READY rezervasyonu
- O -> R : finish(ready, FULFILLED)
+ opt Üyenin READY veya sıradaki WAITING rezervasyonu
+ O -> R : fulfill(reservation, copyId)
  end
  end
  O -> DB : commit()

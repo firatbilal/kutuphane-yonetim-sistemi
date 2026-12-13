@@ -28,4 +28,6 @@
         </columns>
         <placeholder><Label text="Arama ölçütü seçip kitap arayın." styleClass="muted" /></placeholder>
     </TableView>
+    <Button fx:id="reserveButton" text="Rezervasyon Yap" styleClass="primary-button"
+            onAction="#reserve" visible="false" managed="false"/>
 </VBox>

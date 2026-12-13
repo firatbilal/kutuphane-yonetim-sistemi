@@ -46,6 +46,22 @@ public class ReservationDao extends BaseDao<Reservation> {
                 copyId).orElse(null);
     }
 
+    public Reservation activeForMember(int memberId, int bookId) {
+        return queryOne("""
+                SELECT * FROM reservations WHERE member_id=? AND book_id=?
+                AND status IN ('WAITING','READY') FOR UPDATE
+                """, memberId, bookId).orElse(null);
+    }
+
+    /** Raftan doğrudan verilen kopyanın barkodu da rezervasyon geçmişinde bulunabilsin. */
+    public void fulfill(Reservation row, int copyId) {
+        if (executeUpdate("""
+                UPDATE reservations SET status='FULFILLED', copy_id=?
+                WHERE id=? AND status=? AND (copy_id IS NULL OR copy_id=?)
+                """, copyId, row.getId(), row.getStatus().name(), copyId) != 1)
+            throw new BusinessException("Rezervasyon tamamlanamadı.");
+    }
+
     public Reservation first(int bookId) {
         return queryOne("""
                 SELECT * FROM reservations WHERE book_id=? AND status='WAITING'

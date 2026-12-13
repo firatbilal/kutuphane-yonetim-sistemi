@@ -12,7 +12,7 @@
 - **Olay** — LibraryEvent, türü, üye, kitap ve kopya kimliklerini ve Türkçe mesajı taşır. LibraryEventType beş olay türünü tanımlar.
 - **Kuyruk** — ReservationQueueObserver, ReservationService üzerinden uygun kopyayı en eski WAITING talebine ayırır. Aynı anda gelen taleplerde küçük id önce gelir. Hasarlı kopya atlanır.
 - **İkinci olay** — READY ve ready_date kaydedildikten sonra RESERVATION_READY, sıradaki üyenin kimliğiyle yayınlanır. NotificationObserver bu üyeye bildirim yazar. ActivityLogObserver her olayı logs/activity.log dosyasına ekler.
-- **Ödünleşim** — Olaylar eşzamanlı ve commit sonrasında yayınlanır. Bir abonenin hatası diğerlerini engellemez. Hata sistem günlüğüne gider. Kalıcı olay kuyruğu ve otomatik yeniden deneme yoktur.
+- **Ödünleşim** — Olaylar eşzamanlı ve commit sonrasında yayınlanır. Bir abonenin hatası diğerlerini engellemez. Bildirim yazarken MySQL kilit hatası verirse kayıt bir kez daha denenir. Devam eden hatalar günlüğe yazılır ve kullanıcıya uyarı gösterilir. Kalıcı olay kuyruğu yoktur.
 
 ### Template Method
 
@@ -23,7 +23,7 @@
 | LoanOperation | Yetki, üye, ceza, gecikme, limit ve kopya | Tarihleri belirle, kopyayı ödünç ver | Ödüncü yaz, varsa rezervasyonu tamamla |
 | ReturnOperation | Aktif ödünç ve tarih | Gecikmeyi hesapla, kopya durumunu değiştir | İade ve cezayı kaydet |
 | ReservationOperation | Üyelik, kitap, tekrar ve üyedeki kitap | Bekleyen talebi oluştur | Rezervasyonu ekle |
-| CancelReservationOperation | Sahiplik veya personel yetkisi, durum | Ayrılan kopyayı serbest bırak | İptal durumunu yaz |
+| CancelReservationOperation | Sahiplik veya personel yetkisi, durum | Ayrılan kopyayı serbest bırak | İptali kaydet, toplu süre sonu işleminde varsa sıradaki üyeye aynı işlemde ata |
 
 **Hata örneği** — CopyService.lend başarılı olup LoanDao.insert başarısız olursa rollback kopyayı eski durumuna döndürür. BOOK_LENT yayınlanmaz. finally otomatik kaydı açar. Ortak Connection kapatılmaz.
 

@@ -44,6 +44,14 @@ public class CancelReservationOperation extends CirculationOperation {
             dao.finish(row, ReservationStatus.CANCELLED);
             events.add(new LibraryEvent(LibraryEventType.RESERVATION_CANCELLED, row.getMemberId(),
                     row.getBookId(), row.getCopyId(), "Rezervasyon iptal edildi. Kitap no " + row.getBookId()));
+            // Toplu süre sonu işleminde her kopyayı aynı transaction içinde sıradakine devret.
+            if (id == null) {
+                var next = dao.first(row.getBookId());
+                if (next == null) continue;
+                new CopyService().reserve(row.getCopyId());
+                dao.assign(next.getId(), row.getCopyId());
+                events.add(LibraryEvent.ready(next, row.getCopyId()));
+            }
         }
     }
 
