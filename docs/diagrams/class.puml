@@ -134,6 +134,88 @@ package "service.catalog.search" {
   BookSearchContext o--> SearchStrategy : selected strategy
 }
 
-note "Raporun beklediği abstract CirculationOperation sınıfı ve olası alt sınıfları kaynak kodda bulunamadı.\nİçeriği veya ilişkileri uydurulmadı; diyagramda mevcut sınıf gibi gösterilmedi." as MissingCirculationOperation
+package "service.circulation.operation" {
+  abstract class CirculationOperation {
+    # events : List<LibraryEvent>
+    + execute() : void {final}
+    # validate() : void {abstract}
+    # perform() : void {abstract}
+    # save() : void {abstract}
+    # publishEvents() : void
+    # requireMemberOrStaff(memberId : int) : void
+  }
+  class LoanOperation {
+    + LoanOperation(memberId : int, barcode : String)
+    + getLoan() : Loan
+  }
+  class ReturnOperation {
+    + ReturnOperation(barcode : String, date : LocalDate, damaged : boolean)
+    + getLoan() : Loan
+  }
+  class ReservationOperation {
+    + ReservationOperation(memberId : int, bookId : int)
+    + getReservation() : Reservation
+  }
+  class CancelReservationOperation {
+    + CancelReservationOperation(id : int)
+    + CancelReservationOperation()
+    + getCount() : int
+  }
+  CirculationOperation <|-- LoanOperation
+  CirculationOperation <|-- ReturnOperation
+  CirculationOperation <|-- ReservationOperation
+  CirculationOperation <|-- CancelReservationOperation
+}
+
+package "service.circulation" {
+  class ReservationService {
+    + createReservation(memberId : int, bookId : int) : Reservation
+    + cancel(id : int) : void
+    + cancelExpired() : int
+  }
+  class LoanService {
+    + lend(memberId : int, barcode : String) : Loan
+    + returnCopy(barcode : String, date : LocalDate, damaged : boolean) : Loan
+  }
+}
+
+package "service.catalog" {
+  class BookService {
+    + findById(id : int) : Optional<Book>
+    + search(criteria : String, text : String) : List<BookSearchResult>
+    + addBook(book : Book) : int
+    + updateBook(book : Book) : boolean
+    + deleteBook(bookId : int) : boolean
+  }
+  class CopyService {
+    + findById(id : int) : Optional<BookCopy>
+    + findByBarcode(barcode : String) : Optional<BookCopy>
+    + findByBookId(bookId : int) : List<BookCopy>
+    + findAvailableCopies(bookId : int) : List<BookCopy>
+    + lend(copyId : int) : void
+    + giveBack(copyId : int) : void
+    + reserve(copyId : int) : void
+    + releaseReservation(copyId : int) : void
+    + markLost(copyId : int) : void
+    + markDamaged(copyId : int) : void
+    + restore(copyId : int) : void
+  }
+}
+
+package "ui.catalog" {
+  class BookSearchController {
+    - reserve() : void
+  }
+}
+
+ReservationService ..> ReservationOperation : createReservation
+ReservationService ..> CancelReservationOperation : cancel / cancelExpired
+LoanService ..> LoanOperation : lend
+LoanService ..> ReturnOperation : returnCopy
+LoanOperation ..> CopyService : lend copy
+ReturnOperation ..> CopyService : return or mark damaged
+CancelReservationOperation ..> CopyService : release reservation
+ReservationOperation ..> BookService : validate book
+BookSearchController ..> ReservationService : create reservation
 
 @enduml
