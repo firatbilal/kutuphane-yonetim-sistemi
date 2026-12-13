@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<VBox xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.kutuphane.ui.circulation.LendViewController" spacing="12" styleClass="page">
+    <Label text="Ödünç ver" styleClass="page-title"/>
+    <VBox styleClass="card" spacing="10">
+        <Label text="Üye seçimi" styleClass="section-title"/>
+        <HBox spacing="8">
+            <TextField fx:id="search" promptText="Üye numarası veya adı" onAction="#find"/>
+            <Button text="Ara" onAction="#find"/>
+            <ComboBox fx:id="members" promptText="Üye seçin" onAction="#details" prefWidth="245"/>
+        </HBox>
+        <Label fx:id="summary"/>
+    </VBox>
+    <VBox styleClass="card" spacing="10">
+        <Label text="Kitap kopyası" styleClass="section-title"/>
+        <HBox spacing="8">
+            <TextField fx:id="barcode" promptText="Barkod" onAction="#inspect" prefWidth="245"/>
+            <Button text="Kopyayı bul" onAction="#inspect"/>
+        </HBox>
+        <Label fx:id="book"/>
+        <Button text="Ödünç Ver" styleClass="primary-button" onAction="#lend"/>
+        <Label fx:id="result" styleClass="info-value"/>
+    </VBox>
+</VBox>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<VBox xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.kutuphane.ui.circulation.MyReservationsViewController" spacing="12" styleClass="page">
+    <Label text="Rezervasyonlarım" styleClass="page-title"/>
+    <FlowPane hgap="8" vgap="8">
+        <TextField fx:id="title" promptText="Kitap başlığı" onAction="#search"/>
+        <Button text="Ara" onAction="#search"/>
+        <ComboBox fx:id="matches" promptText="Kitap seçin" prefWidth="255"/>
+        <Button text="Rezerve Et" onAction="#create" styleClass="primary-button"/>
+    </FlowPane>
+    <TableView fx:id="rows" VBox.vgrow="ALWAYS"/>
+    <FlowPane hgap="10" vgap="8">
+        <Button text="Yenile" onAction="#refresh"/>
+        <Button text="İptal" onAction="#cancel" styleClass="danger-button"/>
+
+    </FlowPane>
+    <Label fx:id="result" styleClass="info-value"/>
+</VBox>

@@ -1,16 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
-
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.layout.VBox?>
-
-<!--
-    GEÇİCİ (STUB) EKRAN - Asıl sahibi AKİF.
-    Doğaç'ın üye detay ekranı bu dosyayı fx:include ile kendi içine gömer.
-    Akif bu dosyayı düzenleyip üyenin ödünç, gecikme ve ceza bilgilerini gösterecek.
-    Dosyanın adını ve yerini değiştirme; controller'da setMemberId(int) metodu kalsın.
--->
-<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="com.kutuphane.ui.circulation.MemberLoansPanelController" styleClass="card">
-    <Label text="Ödünç bilgileri henüz hazır değil" styleClass="section-title"/>
-    <Label fx:id="infoLabel" styleClass="muted" wrapText="true"/>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<VBox xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.kutuphane.ui.circulation.MemberLoansPanelController" spacing="12" styleClass="card">
+    <Label text="Üyenin ödünçleri" styleClass="section-title"/>
+    <HBox spacing="14" alignment="CENTER_LEFT">
+        <Label fx:id="total" styleClass="info-value"/>
+        <Button text="Yenile" onAction="#refresh"/>
+    </HBox>
+    <Label text="İade edilmemiş kitaplarda gösterilen ceza bugünkü tahmindir." styleClass="muted"/>
+    <TabPane tabClosingPolicy="UNAVAILABLE" VBox.vgrow="ALWAYS">
+        <Tab text="Mevcut"><TableView fx:id="active"/></Tab>
+        <Tab text="Gecikmiş"><TableView fx:id="overdue"/></Tab>
+        <Tab text="Geçmiş">
+            <VBox spacing="8">
+                <TableView fx:id="history" VBox.vgrow="ALWAYS"/>
+                <Button text="Ceza Ödendi" onAction="#pay" styleClass="primary-button"/>
+            </VBox>
+        </Tab>
+    </TabPane>
 </VBox>
