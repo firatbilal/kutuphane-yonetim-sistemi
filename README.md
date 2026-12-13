@@ -10,7 +10,7 @@ Kütüphane üyelerinin kitap arama, ödünç alma, iade ve rezervasyon işlemle
 | --- | --- | --- | --- |
 | Doğaç | [github.com/dogac-software](https://github.com/dogac-software) | Kullanıcılar, giriş, rol bazlı yetki, üye yönetimi, sistem ayarları, altyapı | Singleton, Factory |
 | Fırat | [github.com/firatbilal](https://github.com/firatbilal) | Kitap kataloğu, fiziksel kopyalar, envanter, kitap arama | State, Strategy |
-| Akif | [github.com/AKIF_KULLANICI_ADI](https://github.com/AKIF_KULLANICI_ADI) | Ödünç verme, iade, gecikme cezası, rezervasyon, bildirimler | Observer, Template Method |
+| Akif | [github.com/makifgeris](https://github.com/makifgeris) | Ödünç verme, iade, gecikme cezası, rezervasyon, bildirimler | Observer, Template Method |
 
 ## Özellikler
 
