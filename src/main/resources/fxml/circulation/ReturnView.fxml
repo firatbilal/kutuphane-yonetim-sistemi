@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<VBox xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.kutuphane.ui.circulation.ReturnViewController" spacing="12" styleClass="page">
+    <Label text="İade al" styleClass="page-title"/>
+    <VBox styleClass="card" spacing="12">
+        <HBox spacing="8">
+            <TextField fx:id="barcode" promptText="Kopya barkodu" onAction="#find" prefWidth="240"/>
+            <Button text="Ödüncü bul" onAction="#find"/>
+        </HBox>
+        <Label fx:id="details" wrapText="true"/>
+        <Label text="İade tarihi" styleClass="field-label"/>
+        <HBox spacing="16" alignment="CENTER_LEFT">
+            <DatePicker fx:id="date" editable="false"/>
+            <CheckBox fx:id="damaged" text="Hasarlı iade"/>
+        </HBox>
+        <Label fx:id="amount" styleClass="info-value"/>
+        <HBox spacing="10">
+            <Button fx:id="submit" disable="true" text="İade Al" onAction="#receive" styleClass="primary-button"/>
+            <Button fx:id="pay" disable="true" text="Ceza Ödendi" onAction="#paid"/>
+        </HBox>
+    </VBox>
+</VBox>

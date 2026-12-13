@@ -86,3 +86,30 @@ JOIN books ON books.isbn = sample.isbn;
 -- AKİF: ödünç, rezervasyon ve bildirim örnek verilerini bu satırın altına ekleyecek
 -- ---------------------------------------------------------------------
 
+-- Otomatik artan kimlikler değişse de aynı barkod ve kullanıcılar seçilir.
+START TRANSACTION;
+SET @staff = (SELECT id FROM users WHERE username='admin');
+SET @ayse = (SELECT id FROM users WHERE username='ayse');
+SET @mehmet = (SELECT id FROM users WHERE username='mehmet');
+SET @zeynep = (SELECT id FROM users WHERE username='zeynep');
+SET @c1 = (SELECT id FROM book_copies WHERE barcode='FIRAT-9786051111111-01');
+SET @c2 = (SELECT id FROM book_copies WHERE barcode='FIRAT-9786052222222-01');
+SET @c3 = (SELECT id FROM book_copies WHERE barcode='FIRAT-9786053333333-01');
+SET @c4 = (SELECT id FROM book_copies WHERE barcode='FIRAT-9786054444444-01');
+SET @c5 = (SELECT id FROM book_copies WHERE barcode='FIRAT-9786055555555-02');
+
+INSERT INTO loans(copy_id,member_id,staff_id,loan_date,due_date,return_date,overdue_days,fine_amount) VALUES
+(@c1,@ayse,@staff,CURDATE()-INTERVAL 4 DAY,CURDATE()+INTERVAL 10 DAY,NULL,0,0),
+(@c2,@mehmet,@staff,CURDATE()-INTERVAL 17 DAY,CURDATE()-INTERVAL 3 DAY,NULL,0,0),
+(@c3,@zeynep,@staff,CURDATE()-INTERVAL 2 DAY,CURDATE()+INTERVAL 12 DAY,NULL,0,0),
+(@c4,@zeynep,@staff,CURDATE()-INTERVAL 20 DAY,CURDATE()-INTERVAL 6 DAY,CURDATE()-INTERVAL 4 DAY,2,10.00);
+UPDATE book_copies SET status='ON_LOAN' WHERE id IN (@c1,@c2,@c3);
+UPDATE book_copies SET status='RESERVED' WHERE id=@c5;
+
+INSERT INTO reservations(book_id,member_id,copy_id,request_date,ready_date,status) VALUES
+((SELECT book_id FROM book_copies WHERE id=@c2),@ayse,NULL,NOW()-INTERVAL 2 DAY,NULL,'WAITING'),
+((SELECT book_id FROM book_copies WHERE id=@c5),@ayse,@c5,NOW()-INTERVAL 1 DAY,CURDATE(),'READY');
+INSERT INTO notifications(user_id,message) VALUES
+(@ayse,'Rezerve ettiğiniz biyografi kitabı hazır. 3 gün içinde alınız.');
+COMMIT;
+

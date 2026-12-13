@@ -1,0 +1,70 @@
+@startuml
+title Personel ödünç verir
+hide footbox
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+skinparam ParticipantBackgroundColor #E3F4F1
+skinparam ParticipantBorderColor #14796C
+actor Personel as P
+boundary LendViewController as UI
+control LoanService as S
+control LoanOperation as O
+participant Connection as DB
+participant MemberService as M
+participant LoanDao as D
+participant ReservationDao as R
+participant CopyService as C
+participant BookCopy as B
+participant CopyState as T
+participant LibraryEventBus as Bus
+participant NotificationObserver as N
+participant NotificationDao as ND
+P -> UI : Üye ve barkod seç
+UI -> S : lend(memberId, barcode)
+S -> O : execute()
+O -> DB : setAutoCommit(false)
+group validate()
+O -> O : requireStaff() ve personel kimliği
+O -> D : lockMember(memberId)
+O -> M : findById(memberId)
+M --> O : aktif üye
+O -> D : unpaid(memberId)
+O -> D : overdue(memberId)
+O -> D : countActive(memberId)
+D --> O : aktif ödünç sayısı
+end
+alt Limit dolu [sayı >= getMaxLoans()]
+ O -> DB : rollback()
+ O -> DB : setAutoCommit(true)
+ O --> S : BusinessException
+ S --> UI : BusinessException
+ UI --> P : AlertUtil.error("Ödünç limiti dolu.")
+else Limit uygun ve kopya verilebilir
+ O -> D : lockCopy(barcode)
+ O -> R : ready(copyId)
+ note over O,R : AVAILABLE veya bu üyeye ayrılmış RESERVED
+ group perform()
+ O -> O : due_date = bugün + getLoanDays()
+ O -> C : lend(copyId)
+ C -> B : lend()
+ B -> T : lend()
+ T --> B : OnLoanState
+ C -> C : kopyayı güncelle
+ end
+ group save()
+ O -> D : insert(loan)
+ opt Üyenin READY rezervasyonu
+ O -> R : finish(ready, FULFILLED)
+ end
+ end
+ O -> DB : commit()
+ O -> DB : setAutoCommit(true)
+ O -> Bus : publish(BOOK_LENT)
+ Bus -> N : onEvent(event)
+ N -> ND : insert(memberId, message)
+ O -> DB : finally → setAutoCommit(true)
+ O --> S : işlem tamamlandı
+ S --> UI : Loan
+ UI --> P : Son iade tarihini göster
+end
+@enduml

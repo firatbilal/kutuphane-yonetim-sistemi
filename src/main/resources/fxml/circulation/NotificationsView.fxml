@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<VBox xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.kutuphane.ui.circulation.NotificationsViewController" spacing="12" styleClass="page">
+    <Label text="Bildirimlerim" styleClass="page-title"/>
+    <Label fx:id="unread" styleClass="info-value"/>
+    <ListView fx:id="rows" VBox.vgrow="ALWAYS"/>
+    <HBox spacing="10">
+        <Button text="Okundu İşaretle" onAction="#read" styleClass="primary-button"/>
+        <Button text="Yenile" onAction="#refresh"/>
+    </HBox>
+</VBox>
