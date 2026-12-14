@@ -42,15 +42,17 @@ public class CancelReservationOperation extends CirculationOperation {
     @Override protected void save() {
         for (var row : rows) {
             dao.finish(row, ReservationStatus.CANCELLED);
+            String title = bookTitle(row.getBookId());
             events.add(new LibraryEvent(LibraryEventType.RESERVATION_CANCELLED, row.getMemberId(),
-                    row.getBookId(), row.getCopyId(), "Rezervasyon iptal edildi. Kitap no " + row.getBookId()));
-            // Toplu süre sonu işleminde her kopyayı aynı transaction içinde sıradakine devret.
-            if (id == null) {
+                    row.getBookId(), row.getCopyId(), title + " rezervasyonunuz iptal edildi."));
+            // Hazır (ayrılmış) kopya, ister süre dolsun ister üye/personel iptal etsin,
+            // aynı transaction içinde sıradaki üyeye devredilir; rafta sahipsiz kalmaz.
+            if (row.getStatus() == ReservationStatus.READY && row.getCopyId() != null) {
                 var next = dao.first(row.getBookId());
                 if (next == null) continue;
                 new CopyService().reserve(row.getCopyId());
                 dao.assign(next.getId(), row.getCopyId());
-                events.add(LibraryEvent.ready(next, row.getCopyId()));
+                events.add(LibraryEvent.ready(next, row.getCopyId(), title));
             }
         }
     }

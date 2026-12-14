@@ -22,7 +22,9 @@ public class NotificationDao extends BaseDao<Notification> {
     }
 
     public void insert(int id, String message) {
-        executeInsert("INSERT INTO notifications(user_id,message) VALUES(?,?)", id, message);
+        // notifications.message VARCHAR(255): uzun kitap adında kayıt hata vermesin.
+        String text = message.length() > 255 ? message.substring(0, 252) + "..." : message;
+        executeInsert("INSERT INTO notifications(user_id,message) VALUES(?,?)", id, text);
     }
 
     public List<Notification> list(int id) {

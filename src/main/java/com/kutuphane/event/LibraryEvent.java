@@ -6,11 +6,11 @@ import com.kutuphane.model.circulation.Reservation;
 
 /** Değişmez olay sayesinde tüm gözlemciler aynı bilgiyi alır. Sırada henüz kopya olmayabilir. */
 public record LibraryEvent(LibraryEventType type, int memberId, int bookId, Integer copyId, String message) {
-    /** Elle atama, iade ve süre sonu aynı bildirimi üretir. */
-    public static LibraryEvent ready(Reservation row, int copyId) {
+    /** Elle atama, iade, iptal ve süre sonu aynı bildirimi üretir. Üye kitap numarasını bilmez, adını görür. */
+    public static LibraryEvent ready(Reservation row, int copyId, String bookTitle) {
         return new LibraryEvent(LibraryEventType.RESERVATION_READY, row.getMemberId(),
-                row.getBookId(), copyId, "Rezerve ettiğiniz kitap hazır (kitap no " + row.getBookId()
-                + "). " + SystemSettings.getInstance().getReservationHoldDays() + " gün içinde alınız.");
+                row.getBookId(), copyId, "Rezerve ettiğiniz " + bookTitle + " kitabı hazır. "
+                + SystemSettings.getInstance().getReservationHoldDays() + " gün içinde kütüphaneden alınız.");
     }
 
     public LibraryEvent {

@@ -8,7 +8,9 @@ import com.kutuphane.factory.UserFactory;
 import com.kutuphane.model.user.Member;
 import com.kutuphane.model.user.Role;
 import com.kutuphane.model.user.User;
+import com.kutuphane.model.circulation.ReservationStatus;
 import com.kutuphane.service.circulation.LoanService;
+import com.kutuphane.service.circulation.ReservationService;
 import com.kutuphane.util.PasswordHasher;
 import com.kutuphane.util.Validators;
 
@@ -134,6 +136,7 @@ public class MemberService {
         Member member = findById(memberId)
                 .orElseThrow(() -> new BusinessException("Üye bulunamadı."));
         ensureNoOpenLoans(member);
+        ensureNoActiveReservations(member);
         userDao.setActive(memberId, false);
     }
 
@@ -194,6 +197,20 @@ public class MemberService {
         if (unpaidFine.compareTo(BigDecimal.ZERO) > 0) {
             throw new BusinessException(member.getFullName() + " adlı üyenin ödenmemiş "
                     + unpaidFine.toPlainString() + " TL cezası var.");
+        }
+    }
+
+    /**
+     * Pasif üye giriş yapamaz; bekleyen rezervasyonu kalırsa kitabın sırasını sonsuza kadar tutar
+     * ve diğer üyeler o kitabı alamaz. Bu yüzden önce rezervasyonların iptal edilmesi istenir.
+     */
+    private void ensureNoActiveReservations(Member member) {
+        long active = new ReservationService().list(member.getId()).stream()
+                .filter(r -> r.getStatus() == ReservationStatus.WAITING || r.getStatus() == ReservationStatus.READY)
+                .count();
+        if (active > 0) {
+            throw new BusinessException(member.getFullName() + " adlı üyenin " + active
+                    + " aktif rezervasyonu var. Önce Rezervasyonlar ekranından iptal edin.");
         }
     }
 

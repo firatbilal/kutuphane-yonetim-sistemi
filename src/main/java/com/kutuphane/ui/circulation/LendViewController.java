@@ -58,7 +58,7 @@ public class LendViewController {
                     .orElseThrow(() -> new BusinessException("Barkod bulunamadı."));
             var title = new BookService().findById(c.getBookId()).orElseThrow(
                     () -> new BusinessException("Kitap bulunamadı.")).getTitle();
-            book.setText(title + " • " + c.getStatus());
+            book.setText(title + " • " + c.getState().getStatus().getDisplayName());
         });
     }
 

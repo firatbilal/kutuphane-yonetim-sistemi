@@ -3,9 +3,12 @@ package com.kutuphane.service.circulation.operation;
 import com.kutuphane.config.*;
 import com.kutuphane.event.*;
 import com.kutuphane.exception.*;
+import com.kutuphane.service.catalog.BookService;
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 
 /** Template Method: alt sınıflar adımları doldurur, sıralamayı değiştiremez. */
 public abstract class CirculationOperation {
@@ -52,6 +55,17 @@ public abstract class CirculationOperation {
 
     protected void publishEvents() {
         events.forEach(LibraryEventBus.getInstance()::publish);
+    }
+
+    private static final DateTimeFormatter TR_DATE = DateTimeFormatter.ofPattern("dd.MM.yyyy");
+
+    /** Bildirimlerde kitap numarası yerine tırnak içinde kitap adı gösterilir. */
+    protected String bookTitle(int bookId) {
+        return new BookService().findById(bookId).map(b -> "\"" + b.getTitle() + "\"").orElse("Kitap");
+    }
+
+    protected String trDate(LocalDate date) {
+        return date == null ? "—" : date.format(TR_DATE);
     }
 
     protected void requireMemberOrStaff(int memberId) {

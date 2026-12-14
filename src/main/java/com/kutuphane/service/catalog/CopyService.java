@@ -1,5 +1,6 @@
 package com.kutuphane.service.catalog;
 
+import com.kutuphane.config.SessionManager;
 import com.kutuphane.dao.catalog.BookCopyDao;
 import com.kutuphane.dao.catalog.BookDao;
 import com.kutuphane.exception.BusinessException;
@@ -128,6 +129,37 @@ public class CopyService {
 
     public void restore(int copyId) {
         transition(copyId, BookCopy::restore);
+    }
+
+    /** Envanter ekranı: yalnızca raftaki (AVAILABLE) kopya hasarlı işaretlenebilir. */
+    public void markDamagedOnShelf(int copyId) {
+        requireOnShelf(copyId);
+        markDamaged(copyId);
+    }
+
+    /** Envanter ekranı: yalnızca raftaki (AVAILABLE) kopya kayıp işaretlenebilir. */
+    public void markLostOnShelf(int copyId) {
+        requireOnShelf(copyId);
+        markLost(copyId);
+    }
+
+    /** Envanter ekranı: hasarlı/kayıp kopyayı rafa döndürür. */
+    public void restoreToShelf(int copyId) {
+        SessionManager.getInstance().requireStaff();
+        restore(copyId);
+    }
+
+    // Ödünçteki kopya iade ekranından, ayrılmış kopya rezervasyon ekranından işlenmeli;
+    // aksi hâlde ödünç/rezervasyon kaydı açık kalır.
+    private void requireOnShelf(int copyId) {
+        SessionManager.getInstance().requireStaff();
+        CopyStatus status = requireCopy(copyId).getState().getStatus();
+        if (status == CopyStatus.ON_LOAN) {
+            throw new BusinessException("Ödünçteki kopya için önce İade Al ekranını kullanın (gerekirse \"Hasarlı iade\" seçin).");
+        }
+        if (status == CopyStatus.RESERVED) {
+            throw new BusinessException("Bu kopya bir üyeye ayrılmış. Önce Rezervasyonlar ekranından rezervasyonu iptal edin.");
+        }
     }
 
     private void transition(int copyId, CopyTransition operation) {

@@ -16,7 +16,7 @@
     <Label text="Üyeler" styleClass="page-title"/>
 
     <HBox spacing="8" alignment="CENTER_LEFT">
-        <TextField fx:id="searchField" promptText="Ad, soyad veya üye no ile ara" prefWidth="300"
+        <TextField fx:id="searchField" promptText="Ad, soyad, üye no veya kullanıcı adı ile ara" prefWidth="300"
                    onAction="#handleSearch"/>
         <Button text="Ara" onAction="#handleSearch"/>
         <Button text="Temizle" onAction="#handleClear"/>
