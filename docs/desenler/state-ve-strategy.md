@@ -15,6 +15,8 @@ Mevcut geçiş akışı:
 - `ReservedState`: `lend` ile ödünçte, `releaseReservation` ile uygun duruma; ayrıca kayıp veya hasarlı duruma geçer.
 - `LostState` ve `DamagedState`: `restore` ile uygun duruma geçer.
 
+Envanter ekranı yalnızca raftaki (`AVAILABLE`) kopyayı hasarlı/kayıp işaretleyebilir (`markDamagedOnShelf`, `markLostOnShelf`) ve hasarlı/kayıp kopyayı rafa döndürebilir (`restoreToShelf`). Ödünç, iade ve rezervasyon geçişleri yalnızca dolaşım işlemleri (`LoanOperation`, `ReturnOperation`, rezervasyon işlemleri) üzerinden yapılır; böylece kopya durumu ile ödünç/rezervasyon kayıtları her zaman tutarlı kalır. Geçersiz bir geçişte kullanıcıya Türkçe mesaj gösterilir (ör. "Durumu 'Hasarlı' olan kopya hasarlı işaretlenemez.").
+
 State kullanılmasaydı geçiş koşulları servis ve arayüz kodlarında dallanmalara dağılır, her yeni durum veya işlem bu dalların birlikte güncellenmesini gerektirirdi. Bu durum geçersiz işlemlerin bir akışta gözden kaçması ve durum kurallarının tutarsızlaşması riskini artırırdı.
 
 ## Strategy: kitap arama ölçütü

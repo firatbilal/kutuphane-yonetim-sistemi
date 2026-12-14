@@ -32,10 +32,6 @@ public class InventoryController {
     @FXML private TableColumn<BookCopy, String> statusColumn;
     @FXML private TableColumn<BookCopy, String> shelfColumn;
     @FXML private TextField shelfEditField;
-    @FXML private Button lendButton;
-    @FXML private Button giveBackButton;
-    @FXML private Button reserveButton;
-    @FXML private Button releaseButton;
     @FXML private Button damagedButton;
     @FXML private Button lostButton;
     @FXML private Button restoreButton;
@@ -47,7 +43,7 @@ public class InventoryController {
     private void initialize() {
         SessionManager.getInstance().requireStaff();
         barcodeColumn.setCellValueFactory(cell -> new ReadOnlyStringWrapper(cell.getValue().getBarcode()));
-        statusColumn.setCellValueFactory(cell -> new ReadOnlyStringWrapper(cell.getValue().getStatus()));
+        statusColumn.setCellValueFactory(cell -> new ReadOnlyStringWrapper(cell.getValue().getState().getStatus().getDisplayName()));
         shelfColumn.setCellValueFactory(cell -> new ReadOnlyStringWrapper(cell.getValue().getShelfLocation()));
         bookCombo.setConverter(new StringConverter<>() {
             @Override
@@ -147,13 +143,10 @@ public class InventoryController {
         }
     }
 
-    @FXML private void lend() { performTransition(copyService::lend); }
-    @FXML private void giveBack() { performTransition(copyService::giveBack); }
-    @FXML private void reserve() { performTransition(copyService::reserve); }
-    @FXML private void releaseReservation() { performTransition(copyService::releaseReservation); }
-    @FXML private void markDamaged() { performTransition(copyService::markDamaged); }
-    @FXML private void markLost() { performTransition(copyService::markLost); }
-    @FXML private void restore() { performTransition(copyService::restore); }
+    // Ödünç/iade/rezervasyon durumları yalnızca dolaşım ekranlarından değişir (kayıtlar tutarlı kalsın).
+    @FXML private void markDamaged() { performTransition(copyService::markDamagedOnShelf); }
+    @FXML private void markLost() { performTransition(copyService::markLostOnShelf); }
+    @FXML private void restore() { performTransition(copyService::restoreToShelf); }
 
     private void performTransition(IntConsumer operation) {
         BookCopy selected = selectedCopy();
@@ -186,14 +179,8 @@ public class InventoryController {
         boolean hasCopy = copy != null;
         CopyStatus status = hasCopy ? copy.getState().getStatus() : null;
 
-        lendButton.setDisable(!hasCopy || (status != CopyStatus.AVAILABLE && status != CopyStatus.RESERVED));
-        giveBackButton.setDisable(!hasCopy || status != CopyStatus.ON_LOAN);
-        reserveButton.setDisable(!hasCopy || status != CopyStatus.AVAILABLE);
-        releaseButton.setDisable(!hasCopy || status != CopyStatus.RESERVED);
-        damagedButton.setDisable(!hasCopy || (status != CopyStatus.AVAILABLE
-                && status != CopyStatus.ON_LOAN && status != CopyStatus.RESERVED));
-        lostButton.setDisable(!hasCopy || (status != CopyStatus.AVAILABLE
-                && status != CopyStatus.ON_LOAN && status != CopyStatus.RESERVED));
+        damagedButton.setDisable(!hasCopy || status != CopyStatus.AVAILABLE);
+        lostButton.setDisable(!hasCopy || status != CopyStatus.AVAILABLE);
         restoreButton.setDisable(!hasCopy || (status != CopyStatus.LOST && status != CopyStatus.DAMAGED));
     }
 }

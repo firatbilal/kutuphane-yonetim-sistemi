@@ -79,7 +79,7 @@ public class ReservationService {
             @Override protected void save() {
                 if (first == null) return;
                 dao.assign(first.getId(), copyId);
-                events.add(LibraryEvent.ready(first, copyId));
+                events.add(LibraryEvent.ready(first, copyId, bookTitle(bookId)));
             }
         }.execute();
     }

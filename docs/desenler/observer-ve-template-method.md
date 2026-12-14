@@ -23,7 +23,7 @@
 | LoanOperation | Yetki, üye, ceza, gecikme, limit ve kopya | Tarihleri belirle, kopyayı ödünç ver | Ödüncü yaz, varsa rezervasyonu tamamla |
 | ReturnOperation | Aktif ödünç ve tarih | Gecikmeyi hesapla, kopya durumunu değiştir | İade ve cezayı kaydet |
 | ReservationOperation | Üyelik, kitap, tekrar ve üyedeki kitap | Bekleyen talebi oluştur | Rezervasyonu ekle |
-| CancelReservationOperation | Sahiplik veya personel yetkisi, durum | Ayrılan kopyayı serbest bırak | İptali kaydet, toplu süre sonu işleminde varsa sıradaki üyeye aynı işlemde ata |
+| CancelReservationOperation | Sahiplik veya personel yetkisi, durum | Ayrılan kopyayı serbest bırak | İptali kaydet; iptal edilen talep hazır (READY) ise — süre sonu, üye ya da personel iptali fark etmeksizin — kopyayı varsa sıradaki üyeye aynı işlemde ata |
 
 **Hata örneği** — CopyService.lend başarılı olup LoanDao.insert başarısız olursa rollback kopyayı eski durumuna döndürür. BOOK_LENT yayınlanmaz. finally otomatik kaydı açar. Ortak Connection kapatılmaz.
 

@@ -60,8 +60,10 @@ public class UserDao extends BaseDao<User> {
         String pattern = "%" + text + "%";
         return queryList("SELECT * FROM users WHERE role = ? AND ("
                         + "first_name LIKE ? OR last_name LIKE ? OR user_no LIKE ? "
-                        + "OR CONCAT(first_name, ' ', last_name) LIKE ?) ORDER BY user_no",
-                role.name(), pattern, pattern, pattern, pattern);
+                        + "OR CONCAT(first_name, ' ', last_name) LIKE ? "
+                        // Türkçe harfsiz yazılan "ayse" gibi aramalar kullanıcı adından da bulunsun.
+                        + "OR username LIKE ? OR email LIKE ?) ORDER BY user_no",
+                role.name(), pattern, pattern, pattern, pattern, pattern, pattern);
     }
 
     /** Bu kullanıcı adını (verilen id dışındaki) başka biri kullanıyor mu? Yeni kayıtta excludeId = 0. */

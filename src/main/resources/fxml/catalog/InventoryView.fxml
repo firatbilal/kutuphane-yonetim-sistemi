@@ -33,11 +33,8 @@
         <TextField fx:id="shelfEditField" promptText="Seçili kopyanın yeni rafı" HBox.hgrow="ALWAYS" />
         <Button text="Rafı güncelle" onAction="#updateShelf" />
       </HBox>
+      <Label text="Ödünç, iade ve rezervasyon kendi ekranlarından yapılır. Burada yalnızca raftaki kopya işaretlenir." styleClass="muted" wrapText="true" minHeight="-Infinity" />
       <FlowPane hgap="8" vgap="8">
-        <Button fx:id="lendButton" text="Ödünç ver" onAction="#lend" />
-        <Button fx:id="giveBackButton" text="İade al" onAction="#giveBack" />
-        <Button fx:id="reserveButton" text="Rezerve et" onAction="#reserve" />
-        <Button fx:id="releaseButton" text="Rezervasyonu kaldır" onAction="#releaseReservation" />
         <Button fx:id="damagedButton" text="Hasarlı işaretle" onAction="#markDamaged" />
         <Button fx:id="lostButton" text="Kayıp işaretle" onAction="#markLost" />
         <Button fx:id="restoreButton" text="Kullanıma döndür" onAction="#restore" />

@@ -47,7 +47,9 @@ public class ReturnOperation extends CirculationOperation {
     @Override protected void save() {
         loans.complete(loan);
         events.add(new LibraryEvent(LibraryEventType.BOOK_RETURNED, loan.getMemberId(), bookId,
-                loan.getCopyId(), barcode + " iade edildi. Ceza " + loan.getFineAmount() + " TL."));
+                loan.getCopyId(), bookTitle(bookId) + " (" + barcode + ") iade alındı."
+                + (loan.getFineAmount().signum() > 0
+                        ? " Gecikme cezası " + loan.getFineAmount() + " TL (" + loan.getOverdueDays() + " gün)." : "")));
     }
 
     public Loan getLoan() { return loan; }

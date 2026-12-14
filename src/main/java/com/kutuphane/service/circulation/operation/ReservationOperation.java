@@ -42,7 +42,7 @@ public class ReservationOperation extends CirculationOperation {
     @Override protected void save() {
         reservation = dao.insert(reservation);
         events.add(new LibraryEvent(LibraryEventType.RESERVATION_CREATED, memberId, bookId, null,
-                "Kitap no " + bookId + " için rezervasyon sıraya alındı."));
+                bookTitle(bookId) + " için rezervasyonunuz sıraya alındı."));
     }
 
     public Reservation getReservation() { return reservation; }

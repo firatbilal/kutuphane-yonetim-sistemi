@@ -2,6 +2,7 @@ package com.kutuphane.service.catalog;
 
 import com.kutuphane.dao.catalog.BookDao;
 import com.kutuphane.exception.BusinessException;
+import com.kutuphane.exception.DataAccessException;
 import com.kutuphane.exception.ValidationException;
 import com.kutuphane.model.catalog.Book;
 import com.kutuphane.model.catalog.BookSearchResult;
@@ -51,7 +52,7 @@ public class BookService {
         if (strategy == null) {
             throw new ValidationException("Geçersiz kitap arama ölçütü.");
         }
-        return bookDao.search(new BookSearchContext(strategy), text == null ? "" : text);
+        return bookDao.search(new BookSearchContext(strategy), text == null ? "" : text.strip());
     }
 
     public int addBook(Book book) {
@@ -74,7 +75,14 @@ public class BookService {
         if (bookDao.hasCopies(bookId)) {
             throw new BusinessException("Kopyaları bulunan kitap silinemez.");
         }
-        return bookDao.deleteById(bookId);
+        try {
+            return bookDao.deleteById(bookId);
+        } catch (DataAccessException e) {
+            if (e.isConstraintViolation()) {
+                throw new BusinessException("Bu kitaba ait rezervasyon kayıtları olduğu için kitap silinemez.");
+            }
+            throw e;
+        }
     }
 
     private void normalizeAndValidate(Book book, int excludedBookId) {

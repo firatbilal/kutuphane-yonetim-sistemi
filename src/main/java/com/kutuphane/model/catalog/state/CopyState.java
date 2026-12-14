@@ -6,35 +6,35 @@ public abstract class CopyState {
     public abstract CopyStatus getStatus();
 
     public CopyState lend() {
-        throw invalidTransition("lend");
+        throw invalidTransition("ödünç verilemez");
     }
 
     public CopyState giveBack() {
-        throw invalidTransition("giveBack");
+        throw invalidTransition("iade alınamaz");
     }
 
     public CopyState reserve() {
-        throw invalidTransition("reserve");
+        throw invalidTransition("rezerve edilemez");
     }
 
     public CopyState releaseReservation() {
-        throw invalidTransition("releaseReservation");
+        throw invalidTransition("rezervasyondan çıkarılamaz");
     }
 
     public CopyState markLost() {
-        throw invalidTransition("markLost");
+        throw invalidTransition("kayıp işaretlenemez");
     }
 
     public CopyState markDamaged() {
-        throw invalidTransition("markDamaged");
+        throw invalidTransition("hasarlı işaretlenemez");
     }
 
     public CopyState restore() {
-        throw invalidTransition("restore");
+        throw invalidTransition("kullanıma döndürülemez");
     }
 
     private IllegalStateTransitionException invalidTransition(String operation) {
         return new IllegalStateTransitionException(
-                "Cannot " + operation + " a copy in " + getStatus() + " state");
+                "Durumu '" + getStatus().getDisplayName() + "' olan kopya " + operation + ".");
     }
 }

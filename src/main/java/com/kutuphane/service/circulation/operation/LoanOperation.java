@@ -67,7 +67,8 @@ public class LoanOperation extends CirculationOperation {
         loan.setId(loans.insert(loan));
         if (reservation != null) reservations.fulfill(reservation, copy.getId());
         events.add(new LibraryEvent(LibraryEventType.BOOK_LENT, loan.getMemberId(), copy.getBookId(),
-                copy.getId(), barcode + " ödünç verildi. Son iade tarihi " + loan.getDueDate()));
+                copy.getId(), bookTitle(copy.getBookId()) + " (" + barcode + ") ödünç verildi. Son iade tarihi "
+                + trDate(loan.getDueDate()) + "."));
     }
 
     public Loan getLoan() { return loan; }

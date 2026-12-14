@@ -96,6 +96,7 @@ package "model.catalog.state" {
     RESERVED
     LOST
     DAMAGED
+    + getDisplayName() : String
   }
   class IllegalStateTransitionException
   CatalogCopyState <|-- AvailableState
@@ -143,6 +144,7 @@ package "service.circulation.operation" {
     # save() : void {abstract}
     # publishEvents() : void
     # requireMemberOrStaff(memberId : int) : void
+    # bookTitle(bookId : int) : String
   }
   class LoanOperation {
     + LoanOperation(memberId : int, barcode : String)
@@ -199,6 +201,9 @@ package "service.catalog" {
     + markLost(copyId : int) : void
     + markDamaged(copyId : int) : void
     + restore(copyId : int) : void
+    + markDamagedOnShelf(copyId : int) : void
+    + markLostOnShelf(copyId : int) : void
+    + restoreToShelf(copyId : int) : void
   }
 }
 
